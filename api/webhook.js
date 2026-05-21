@@ -14,6 +14,10 @@ export default async function handler(req) {
     return new Response('Missing env vars', { status: 500 });
   }
 
+  // Log the Read.ai signature for verification
+  const signature = req.headers.get('x-read-signature') || req.headers.get('authorization') || 'none';
+  console.log('Read.ai webhook received | sig:', signature.slice(0, 20), '| body:', body.slice(0, 120));
+
   try {
     const res = await fetch(`${openclawUrl}/hooks/agent`, {
       method: 'POST',
