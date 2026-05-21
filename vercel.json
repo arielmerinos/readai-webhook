@@ -1,0 +1,6 @@
+{
+  "routes": [
+    { "src": "/webhook", "dest": "/api/webhook" },
+    { "src": "/health", "dest": "/api/health" }
+  ]
+}
